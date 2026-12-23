@@ -7,7 +7,7 @@ chrome_versions_for_schema in chrome.py maps a database's meta.version back to
 the Chrome versions listed here.
 """
 
-GENERATED = '2026-11-18'
+GENERATED = '2026-12-23'
 
 # {Chrome version: the tag its schema versions were read from}
 RELEASE_TAGS = {
@@ -158,17 +158,19 @@ RELEASE_TAGS = {
     147: '147.0.7727.149',
     148: '148.0.7778.288',
     149: '149.0.7827.238',
-    150: '150.0.7871.289',
+    150: '150.0.7871.323',
     151: '151.0.7922.226',
     152: '152.0.7977.169',
     153: '153.0.8010.57',
     154: '154.0.8037.154',
     155: '155.0.8059.91',
-    156: '156.0.8078.110',
+    156: '156.0.8078.160',
     157: '157.0.8103.81',
-    158: '158.0.8127.66',
-    159: '159.0.8154.27',
-    160: '160.0.8168.3',
+    158: '158.0.8127.138',
+    159: '159.0.8154.115',
+    160: '160.0.8195.83',
+    161: '161.0.8219.15',
+    162: '162.0.8221.3',
 }
 
 # {Chrome version: {database: schema version}}. A database is absent from Chrome
@@ -331,34 +333,36 @@ SCHEMA_VERSIONS = {
     157: {'History': 70, 'Web Data': 160, 'Cookies': 24, 'Login Data': 43, 'DIPS': 11},
     158: {'History': 70, 'Web Data': 161, 'Cookies': 24, 'Login Data': 43, 'DIPS': 11},
     159: {'History': 70, 'Web Data': 161, 'Cookies': 24, 'Login Data': 43, 'DIPS': 12},
-    160: {'History': 70, 'Web Data': 162, 'Cookies': 24, 'Login Data': 43, 'DIPS': 12},
+    160: {'History': 70, 'Web Data': 163, 'Cookies': 24, 'Login Data': 43, 'DIPS': 12},
+    161: {'History': 70, 'Web Data': 163, 'Cookies': 24, 'Login Data': 43, 'DIPS': 12},
+    162: {'History': 70, 'Web Data': 163, 'Cookies': 24, 'Login Data': 43, 'DIPS': 12},
 }
 
 # {database: {source path: (oldest, newest Chrome version its constant was read from)}}
 SOURCE_PATHS = {
     'History': {
         'chrome/browser/history/history_database.cc': (3, 41),
-        'components/history/core/browser/history_database.cc': (42, 160),
+        'components/history/core/browser/history_database.cc': (42, 162),
     },
     'Web Data': {
         'chrome/browser/webdata/web_database.cc': (3, 27),
         'components/webdata/common/web_database.cc': (28, 127),
-        'components/webdata/common/web_database.h': (128, 160),
+        'components/webdata/common/web_database.h': (128, 162),
     },
     'Cookies': {
         'chrome/browser/net/sqlite_persistent_cookie_store.cc': (4, 27),
         'content/browser/net/sqlite_persistent_cookie_store.cc': (28, 44),
-        'net/extras/sqlite/sqlite_persistent_cookie_store.cc': (45, 160),
+        'net/extras/sqlite/sqlite_persistent_cookie_store.cc': (45, 162),
     },
     'Login Data': {
         'chrome/browser/password_manager/login_database.cc': (3, 33),
         'components/password_manager/core/browser/login_database.cc': (34, 120),
-        'components/password_manager/core/browser/password_store/login_database.cc': (121, 160),
+        'components/password_manager/core/browser/password_store/login_database.cc': (121, 162),
     },
     'DIPS': {
         'chrome/browser/dips/dips_database.cc': (108, 125),
         'chrome/browser/dips/dips_database.h': (126, 132),
         'content/browser/dips/dips_database.h': (133, 134),
-        'content/browser/btm/btm_database.h': (135, 160),
+        'content/browser/btm/btm_database.h': (135, 162),
     },
 }
